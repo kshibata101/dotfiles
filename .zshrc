@@ -129,9 +129,6 @@ zle -N expand-or-complete-or-list-files
 # bind to tab
 bindkey '^I' expand-or-complete-or-list-files
 
-# nodebrew
-export PATH=$HOME/.nodebrew/current/bin:$PATH
-
 # gitなどバージョン管理
 autoload -Uz vcs_info
 zstyle ':vcs_info:*' formats '[%b]'
@@ -153,8 +150,12 @@ eval "$(pyenv init -)"
 
 # goenv
 export GOENV_ROOT="$HOME/.goenv"
+export GOENV_DISABLE_GOPATH=1
 export PATH="$GOENV_ROOT/bin:$PATH"
 eval "$(goenv init -)"
+export GOPATH=$HOME/go
+export PATH=$GOROOT/bin:$PATH
+export PATH=$GOPATH/bin:$PATH
 
 ## create emacs env file
 #perl -wle \
